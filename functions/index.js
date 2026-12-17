@@ -17,7 +17,6 @@ exports.spawnAgent = functions.https.onCall(async (data, context) => {
       'User must be authenticated'
     );
   }
-
   const userId = context.auth.uid;
   const {
     agentId,
@@ -91,7 +90,6 @@ Be professional and actionable.`;
     );
   }
 });
-
 // ============================================
 // Cloud Function: Execute Workflow
 // ============================================
@@ -222,8 +220,7 @@ exports.deepReasoning = functions.https.onCall(async (data, context) => {
 
   try {
     const model = genAI.getGenerativeModel({
-      model: 'gemini-2.0-flash',
-      systemInstruction: 'You are an expert problem solver. Analyze deeply and provide thorough reasoning.'
+      model: 'gemini-2.0-flash',      systemInstruction: 'You are an expert problem solver. Analyze deeply and provide thorough reasoning.'
     });
 
     const prompt = `${problemContext ? problemContext + '\n\n' : ''}Problem: ${problem}`;
